@@ -94,7 +94,15 @@
 /* ===================== responsive ===================== */
 @media (max-width:900px){
   .hero{--size:min(100vw,46vh)}
-  .fixed-platter{left:14px;width:min(660px,calc(100vw - 28px));top:56%}
+  .bg-glow,.plaid,.bg-photo-wrap,.bg-grain{display:none}
+  .platter-shadow{filter:none}
+  .platter-img,.food-img,.fixed-platter-img{filter:none}
+  .word-set{will-change:opacity}
+  .w-word{text-shadow:none}
+  .card{background:linear-gradient(160deg,rgba(80,12,12,.94),rgba(36,5,5,.96));backdrop-filter:none;-webkit-backdrop-filter:none;transform-style:flat}
+  .card-stack{perspective:none}
+  .card-pane{will-change:opacity}
+  .fixed-platter{position:absolute;left:14px;width:min(660px,calc(100vw - 28px));top:56%}
   .stage-wrap{left:calc(50% - var(--size)/2);top:calc(35% - var(--size)/2)}
   .word-set{left:0;top:15vh}
   .w-word{font-size:min(16vw,calc(60vw / (var(--n) * .74)))}
