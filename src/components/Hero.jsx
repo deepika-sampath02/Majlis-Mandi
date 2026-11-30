@@ -243,7 +243,7 @@ export default function Hero({ ready = true }) {
   }
   const current = () => {
     const st = trigger.current
-    return st ? clamp(Math.round(st.progress * T), 0, N - 1) : 0
+    return st ? clamp(Math.floor(st.progress * T), 0, N - 1) : 0
   }
 
   return (
