@@ -262,8 +262,8 @@ footer{background:linear-gradient(110deg,#1d0808,var(--ink2));padding:42px var(-
 .contact-socials a:last-child svg{color:#25d366}
 .contact-socials a:hover svg{color:#fff}
 .footer-credit{display:inline-flex;align-items:center;gap:8px}
-.footer-credit>a{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
-.footer-credit svg{width:17px;height:17px}
+.footer-credit>a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.footer-credit svg{width:20px;height:20px;flex:none}
 .whatsapp-fab{position:fixed;right:24px;bottom:24px;z-index:91;display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .whatsapp-fab.show{opacity:1;transform:none;pointer-events:auto}
 .whatsapp-fab>a{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 14px 40px -8px rgba(37,211,102,.55);transition:transform .3s,background .3s}

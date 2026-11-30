@@ -25,7 +25,7 @@ export default function WhatsAppFab() {
         Chat with us on WhatsApp
       </span>
       <a
-        href="https://wa.me/9360321472"
+        href="https://wa.me/919360321472"
         target="_blank"
         rel="noreferrer"
         aria-label="Chat with us on WhatsApp"
