@@ -5,12 +5,15 @@ import { scenes, ASSETS } from '../data'
 import ImgLayer from './ImgLayer.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 // Scrubbed timeline. Slide i sits at t = i. The last stretch (A + 0.2 → T) is the exit
 // where the hero hands over to the rest of the page.
 const N = scenes.length
 const A = N - 1
-const T = A + 1.2
+const FINAL_DISH_HOLD = 0.8
+const EXIT_START = A + FINAL_DISH_HOLD
+const T = EXIT_START + 1.2
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const evenOrbitAngles = (count, verticalScale, phaseDegrees) => {
   const steps = 720
@@ -77,7 +80,7 @@ export default function Hero({ ready = true }) {
       }
 
       const updateDots = (progress) => {
-        const idx = clamp(Math.round(progress * T), 0, N - 1)
+        const idx = clamp(Math.floor(progress * T), 0, N - 1)
         dots.forEach((d, i) => d.classList.toggle('on', i === idx))
       }
 
@@ -87,9 +90,9 @@ export default function Hero({ ready = true }) {
         scrollTrigger: {
           trigger: root.current,
           start: 'top top',
-          end: `+=${T * 100}%`,
+          end: () => `+=${T * window.innerHeight}`,
           pin: true,
-          scrub: 1,
+          scrub: ScrollTrigger.isTouch ? true : 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => updateDots(self.progress),
@@ -123,13 +126,13 @@ export default function Hero({ ready = true }) {
       }
 
       // 5) EXIT: platter swells, card/word leave, background settles into the next section colour
-      tl.to(q('.stage-wrap'), { scale: 1.5, yPercent: -14, duration: 1 }, A + 0.2)
-      tl.to(words[N - 1], { yPercent: -30, autoAlpha: 0, duration: 0.5 }, A + 0.25)
-      tl.to(panes[N - 1], { autoAlpha: 0, duration: 0.3 }, A + 0.25)
-      tl.to(q('.card-wrap'), { yPercent: 40, autoAlpha: 0, duration: 0.6 }, A + 0.25)
-      tl.to(q('.controls'), { autoAlpha: 0, duration: 0.4 }, A + 0.3)
-      tl.to(q('.bg-next'), { opacity: 1, duration: 0.8 }, A + 0.4)
-      tl.to([...q('.stage-wrap'), ...q('.scroll-hint')], { opacity: 0, duration: 0.5 }, A + 0.7)
+      tl.to(q('.stage-wrap'), { scale: 1.5, yPercent: -14, duration: 1 }, EXIT_START + 0.2)
+      tl.to(words[N - 1], { yPercent: -30, autoAlpha: 0, duration: 0.5 }, EXIT_START + 0.25)
+      tl.to(panes[N - 1], { autoAlpha: 0, duration: 0.3 }, EXIT_START + 0.25)
+      tl.to(q('.card-wrap'), { yPercent: 40, autoAlpha: 0, duration: 0.6 }, EXIT_START + 0.25)
+      tl.to(q('.controls'), { autoAlpha: 0, duration: 0.4 }, EXIT_START + 0.3)
+      tl.to(q('.bg-next'), { opacity: 1, duration: 0.8 }, EXIT_START + 0.4)
+      tl.to([...q('.stage-wrap'), ...q('.scroll-hint')], { opacity: 0, duration: 0.5 }, EXIT_START + 0.7)
 
       // ---------- non-scroll motion (independent of the scrub) ----------
       // card: subtle 3D tilt that follows the pointer (independent of the platter)
@@ -191,7 +194,7 @@ export default function Hero({ ready = true }) {
   return (
     <section className="hero" ref={root} id="home">
       <div className="fixed-platter" aria-hidden="true">
-        <ImgLayer file="dish-1.png" className="fixed-platter-img" label="Chicken Mandi" />
+        <ImgLayer file="dish-1.webp" className="fixed-platter-img" label="Chicken Mandi" />
       </div>
 
       {/* ===== layer 1: background (own parallax, separate from the platter) ===== */}

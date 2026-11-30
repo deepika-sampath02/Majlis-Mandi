@@ -3,7 +3,7 @@ export const img = (file) => `${import.meta.env.BASE_URL}images/${file}`
 
 export const ASSETS = {
   platter: 'hero-platter.png',
-  foods: ['food2.png', 'food3.png', 'food4.png', 'food2.png', 'food3.png', 'food4.png'],
+  foods: ['food2.webp', 'food3.webp', 'food4.webp', 'food2.webp', 'food3.webp', 'food4.webp'],
   background: 'background.jpg',
 }
 

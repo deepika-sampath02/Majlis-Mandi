@@ -14,7 +14,7 @@ export function Loader() {
   return (
     <div className="loader">
       <div>
-        <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.png`} alt="Majlis Mandi" />
+        <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" />
       </div>
     </div>
   )
@@ -24,7 +24,7 @@ export function Nav() {
   return (
     <nav id="nav">
       <a href="#home" className="logo">
-        <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.png`} alt="Majlis Mandi" />
+        <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" />
       </a>
       <div className="pill" id="pill">
         <a href="#home" className="on">Home</a>
@@ -77,8 +77,8 @@ export function About() {
             </p>
           </div>
           <div className="arches" aria-label="Majlis Mandi dining spaces">
-            <div className="arch a1"><img src={`${import.meta.env.BASE_URL}images/about-1.png`} alt="Traditional Majlis Mandi dining area" /></div>
-            <div className="arch a2"><img src={`${import.meta.env.BASE_URL}images/about-2.png`} alt="Family seating area at Majlis Mandi" /></div>
+            <div className="arch a1"><img src={`${import.meta.env.BASE_URL}images/about-1.webp`} alt="Traditional Majlis Mandi dining area" loading="lazy" decoding="async" /></div>
+            <div className="arch a2"><img src={`${import.meta.env.BASE_URL}images/about-2.webp`} alt="Family seating area at Majlis Mandi" loading="lazy" decoding="async" /></div>
           </div>
           <div className="steps">
             {STEPS.map((step, i) => (
@@ -120,9 +120,9 @@ export function Dishes() {
           </div>
           <div id="dlist">
             {DISHES.map(([name, description, price], i) => (
-              <div className="drow" data-img={`${import.meta.env.BASE_URL}images/dish-${i + 1}.png`} key={name}>
+              <div className="drow" data-img={`${import.meta.env.BASE_URL}images/dish-${i + 1}.webp`} key={name}>
                 <span className="i">{String(i + 1).padStart(2, '0')}</span>
-                <img className="drow-thumb" src={`${import.meta.env.BASE_URL}images/dish-${i + 1}.png`} alt={name} />
+                <img className="drow-thumb" src={`${import.meta.env.BASE_URL}images/dish-${i + 1}.webp`} alt={name} loading="lazy" decoding="async" />
                 <div className="drow-info">
                   <h3>{name}</h3>
                   <p>{description}</p>
@@ -187,12 +187,12 @@ export function MenuSection() {
 }
 
 const SAMPLE_REVIEWS = [
-  { name: 'Mohammed Hisham', initials: 'MH', quote: 'The chicken mandi is fragrant and tender, with plenty of spiced rice to share.', image: 'chef-1.png' },
-  { name: 'Aleef', initials: 'A', quote: 'A lovely spot for a family meal. The generous platter makes it easy for everyone to find a favorite.', image: 'chef-1.png' },
-  { name: 'Meenakshi', initials: 'M', quote: 'The slow-cooked lamb is full of flavor, and the relaxed atmosphere makes you want to linger.', image: 'chef-2.png' },
-  { name: 'Sona', initials: 'S', quote: 'The peri peri chicken has a great smoky flavor, with just the right amount of spice.', image: 'chef-3.png' },
-  { name: 'Gokul', initials: 'G', quote: 'A generous meal and a welcoming place to sit, share food, and catch up.', image: 'chef-1.png' },
-  { name: 'Elangovan', initials: 'E', quote: 'The rice is full of flavor, and the platter is a great way to try a little of everything.', image: 'chef-3.png' },
+  { name: 'Mohammed Hisham', initials: 'MH', quote: 'The chicken mandi is fragrant and tender, with plenty of spiced rice to share.', image: 'chef-1.webp' },
+  { name: 'Aleef', initials: 'A', quote: 'A lovely spot for a family meal. The generous platter makes it easy for everyone to find a favorite.', image: 'chef-1.webp' },
+  { name: 'Meenakshi', initials: 'M', quote: 'The slow-cooked lamb is full of flavor, and the relaxed atmosphere makes you want to linger.', image: 'chef-2.webp' },
+  { name: 'Sona', initials: 'S', quote: 'The peri peri chicken has a great smoky flavor, with just the right amount of spice.', image: 'chef-3.webp' },
+  { name: 'Gokul', initials: 'G', quote: 'A generous meal and a welcoming place to sit, share food, and catch up.', image: 'chef-1.webp' },
+  { name: 'Elangovan', initials: 'E', quote: 'The rice is full of flavor, and the platter is a great way to try a little of everything.', image: 'chef-3.webp' },
 ]
 
 export function ChefsAndReviews() {
@@ -218,7 +218,7 @@ export function ChefsAndReviews() {
               ['Mahammed Ajeesh', 'Founder'],
             ].map(([name, role], i) => (
               <div className="chef rv" style={{ '--d': i }} key={role}>
-                <div className="arch">Photo<Photo file={`chef-${i + 1}.png`} /></div>
+                <div className="arch">Photo<Photo file={`chef-${i + 1}.webp`} /></div>
                 <h4>{name}</h4>
                 <p>{role}</p>
               </div>
@@ -243,7 +243,7 @@ export function ChefsAndReviews() {
               <article className={`rev${review.offset === 0 ? ' rev-featured' : ' rev-side'}${review.offset === -1 ? ' rev-left' : ''}${review.offset === 1 ? ' rev-right' : ''}`} key={review.name}>
                 <div className="review-author">
                   <span className="review-avatar" aria-hidden="true">
-                    <img src={`${import.meta.env.BASE_URL}images/${review.image}`} alt="" />
+                    <img src={`${import.meta.env.BASE_URL}images/${review.image}`} alt="" loading="lazy" decoding="async" />
                   </span>
                   <span className="review-author-copy">
                     <strong>{review.name}</strong>
@@ -339,7 +339,7 @@ export function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <a href="#home" aria-label="Majlis Mandi home" className="footer-logo">
-            <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.png`} alt="Majlis Mandi" />
+            <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" loading="lazy" decoding="async" />
           </a>
           <p className="footer-phrase">Come hungry. Leave <em>full.</em></p>
         </div>

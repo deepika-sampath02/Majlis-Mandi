@@ -79,7 +79,8 @@ Run commands from the project root (the folder containing package.json).
 
   public/images/
     Website photos, logos, and food images. Replace these files to update
-    imagery without editing the React components.
+    imagery without editing the React components. Original PNG files are kept
+    as editing masters; the app serves smaller WebP delivery copies where noted.
 
   public/favicon.png
     Site favicon. It is stored separately from this images folder.
@@ -91,7 +92,9 @@ Run commands from the project root (the folder containing package.json).
 3. IMAGE ASSET CATALOG
 ----------------------
 
-The following filenames are referenced by the application.
+The WebP filenames below are used by the application where available. The hero
+platter and background remain PNG and JPEG. Matching PNG files for WebP assets
+are kept as original editing masters; update both versions when replacing one.
 
 HERO PLATTER
 
@@ -100,17 +103,17 @@ HERO PLATTER
     top-down platter image. A square PNG with transparency around the platter
     works best.
 
-  dish-1.png
+  dish-1.webp
     Used as the fixed platter image in the hero and as the first Signature
-    Dishes thumbnail and hover preview.
+    Dishes thumbnail and hover preview. The source master is dish-1.png.
 
 HERO FOOD CUTOUTS
 
-  food2.png
-  food3.png
-  food4.png
+  food2.webp
+  food3.webp
+  food4.webp
     Individual food images positioned around the rotating hero platter.
-    Transparent, square PNG cutouts are recommended. These three files are
+    These are WebP copies of food2.png, food3.png, and food4.png; they are
     repeated across the hero slides.
 
   food1.png
@@ -125,34 +128,37 @@ HERO BACKGROUND
 
 ABOUT SECTION
 
-  about-1.png
-  about-2.png
+  about-1.webp
+  about-2.webp
     Restaurant interior photos used in the About section's overlapping,
     arch-shaped image layout. Landscape images with the main subject centered
-    are recommended because the layout crops their edges.
+    are recommended because the layout crops their edges. The PNG files are
+    the source masters.
 
 SIGNATURE DISHES
 
-  dish-1.png
-  dish-2.png
-  dish-3.png
-  dish-4.png
+  dish-1.webp
+  dish-2.webp
+  dish-3.webp
+  dish-4.webp
     Thumbnails and pointer-following previews for the four Signature Dishes.
-    The page uses landscape crops. dish-1.png is also used in the hero.
+    The page uses landscape crops. Matching PNG files are the source masters;
+    dish-1.webp is also used in the hero.
 
 TEAM AND TESTIMONIALS
 
-  chef-1.png
-  chef-2.png
-  chef-3.png
+  chef-1.webp
+  chef-2.webp
+  chef-3.webp
     Portraits for the team section. The same images are reused as testimonial
     avatars. Portrait-oriented photos with the face near the center work best.
+    Matching PNG files are the source masters.
 
 LOGO
 
-  majlis-mandi-logo.png
+  majlis-mandi-logo.webp
     Logo displayed in the page loader, navigation, and footer. A transparent
-    PNG is recommended.
+    PNG source master is majlis-mandi-logo.png.
 
 OTHER FILES CURRENTLY PRESENT
 
@@ -173,27 +179,29 @@ listed above.
 
 To replace a photo:
 
-  1. Prepare an image that suits the usage and crop described in Section 3.
-  2. Save it in this folder using the exact existing filename and extension.
-  3. Allow the new file to replace the old image.
-  4. Reload the website and check both desktop and mobile layouts.
+  1. Replace the PNG source master with an image that suits the usage and crop
+     described in Section 3.
+  2. Export a matching WebP delivery copy with the same base filename.
+  3. Keep both files in this folder, then reload the website and check desktop
+     and mobile layouts.
 
 Recommendations:
 
-  - Use PNG with transparency for hero food cutouts and the hero platter.
-  - Use JPG or optimized PNG for restaurant and food photography.
+  - Use PNG with transparency for source hero food cutouts and the hero platter.
+  - Use WebP delivery copies for images listed in the catalog; retain matching
+    PNG source masters for future edits.
   - Keep portrait images portrait-oriented and landscape images landscape-
     oriented; CSS may crop images to fit their display area.
   - Use clear, well-lit, appropriately licensed images.
-  - Optimize large images for web delivery without making them visibly blurry.
+  - Export WebP copies at a quality setting that keeps food details clear.
   - Use lowercase filenames and preserve the hyphens and numeric suffixes.
   - Do not put replacement images in src/ or dist/. The source asset folder is
     public/images/.
 
-If a filename must change, update its reference:
+If an image's base filename must change, update its reference:
 
   - Hero platter, food, and background names: src/data.js
-  - About photos, dish thumbnails, and team/review photos:
+  - WebP about photos, dish thumbnails, team/review photos, and logo:
     src/components/Sections.jsx and src/components/Hero.jsx
 
 The URL helper in src/data.js uses Vite's BASE_URL so images can load from the
