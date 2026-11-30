@@ -104,7 +104,7 @@
   .card-desc{font-size:.8rem;line-height:1.5;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .card-price{font-size:1.8rem}
   .card-btn{padding:12px 16px}
-  .controls{bottom:auto;top:76px;right:var(--pad);gap:8px}
+  .controls{top:auto;bottom:calc(2.5vh + 225px);right:var(--pad);gap:8px}
   .controls>button{width:36px;height:36px}
   .scroll-hint{display:none}
 }
