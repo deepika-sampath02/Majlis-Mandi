@@ -4,6 +4,7 @@ import {
   Loader, Nav, Marquee, About, Dishes, MenuSection, ChefsAndReviews, ContactSection, Footer,
 } from './components/Sections.jsx'
 import ContentPage from './components/Pages.jsx'
+import OrderCart, { OrderCartProvider } from './components/OrderCart.jsx'
 import WhatsAppFab from './components/WhatsAppFab.jsx'
 import useSiteMotion from './hooks/useSiteMotion.js'
 
@@ -34,22 +35,26 @@ function HomePage() {
         <ContactSection />
       </main>
       <Footer />
-      <WhatsAppFab />
     </>
   )
 }
 
-export default function App() {
+function AppContent() {
   const page = window.location.pathname.replace(/\/+$/, '').split('/').pop().toLowerCase()
 
   if (['about', 'services', 'menu', 'contact'].includes(page)) {
-    return (
-      <>
-        <ContentPage page={page} />
-        <WhatsAppFab />
-      </>
-    )
+    return <ContentPage page={page} />
   }
 
   return <HomePage />
+}
+
+export default function App() {
+  return (
+    <OrderCartProvider>
+        <AppContent />
+        <OrderCart />
+        <WhatsAppFab />
+    </OrderCartProvider>
+  )
 }

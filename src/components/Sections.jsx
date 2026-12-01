@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Photo from './Photo.jsx'
-import { orderDishOnWhatsApp } from '../whatsapp.js'
+import { useOrderCart } from './OrderCart.jsx'
 
 /* Everything below the hero for the Majlis Mandi page. */
 
@@ -112,6 +112,8 @@ const DISHES = [
 ]
 
 export function Dishes() {
+  const { addItem } = useOrderCart()
+
   return (
     <>
       <section className="dishes dark" id="dishes">
@@ -136,7 +138,7 @@ export function Dishes() {
                   <p>{description}</p>
                 </div>
                 <span className="drow-price">{price}</span>
-                <button className="drow-order-btn" type="button" aria-label={`Add ${name} to order`} title={`Add ${name} to order`} onClick={() => orderDishOnWhatsApp({ name, price })}>
+                <button className="drow-order-btn" type="button" aria-label={`Add ${name} to order`} title={`Add ${name} to order`} onClick={() => addItem({ name, price })}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </button>
               </div>
@@ -237,6 +239,7 @@ const TABS = [
 
 export function MenuSection() {
   const [tab, setTab] = useState('p1')
+  const { addItem } = useOrderCart()
   return (
     <section className="menu dark" id="menu">
       <div className="wrap">
@@ -255,7 +258,7 @@ export function MenuSection() {
             {items.map(([name, price], i) => (
               <div className="mi" style={{ '--i': i }} key={name}>
                 <h4>{name}</h4><span className="dots" /><b>{price}</b>
-                <button className="menu-order-btn" type="button" aria-label={`Add ${name} to order`} title={`Add ${name} to order`} onClick={() => orderDishOnWhatsApp({ name, price })}>
+                <button className="menu-order-btn" type="button" aria-label={`Add ${name} to order`} title={`Add ${name} to order`} onClick={() => addItem({ name, price })}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </button>
               </div>

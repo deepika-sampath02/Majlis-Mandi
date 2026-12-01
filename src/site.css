@@ -285,6 +285,33 @@ footer{background:linear-gradient(110deg,#1d0808,var(--ink2));padding:42px var(-
 .whatsapp-fab-pulse{position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.35);animation:whatsapp-pulse 3s ease-out infinite}
 .whatsapp-fab-tip{padding:8px 16px;border-radius:999px;background:var(--cream);color:var(--ink);font-size:.75rem;box-shadow:0 12px 30px rgba(0,0,0,.2);opacity:0;transform:translateX(10px);transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
 .whatsapp-fab-tip.show{opacity:1;transform:none}
+.order-cart-launch{position:fixed;right:24px;bottom:100px;z-index:110;display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid rgba(243,232,208,.3);border-radius:999px;background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:.8rem;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.28);cursor:pointer}
+.order-cart-launch svg{width:20px;height:20px}
+.order-cart-launch b{display:grid;min-width:24px;height:24px;place-items:center;padding:0 6px;border-radius:999px;background:var(--saffron);font-size:.72rem}
+.order-cart-overlay{position:fixed;inset:0;z-index:210;display:flex;justify-content:flex-end;background:rgba(12,5,5,.64);backdrop-filter:blur(4px)}
+.order-cart-panel{display:flex;width:min(480px,100%);height:100vh;flex-direction:column;background:var(--cream);color:var(--ink);box-shadow:-20px 0 70px rgba(0,0,0,.3)}
+.order-cart-header{display:flex;align-items:center;justify-content:space-between;padding:28px 28px 22px;border-bottom:1px solid rgba(90,10,12,.14)}
+.order-cart-eyebrow{font-size:.65rem;font-weight:800;letter-spacing:.2em;color:var(--spice)}
+.order-cart-header h2{margin-top:7px;font-size:1.75rem}
+.order-cart-header h2 span{font-family:var(--f-body);font-size:1rem;font-weight:600;color:rgba(90,10,12,.55)}
+.order-cart-close{display:grid;width:42px;height:42px;place-items:center;border:1px solid rgba(90,10,12,.2);border-radius:50%;background:transparent;color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer}
+.order-cart-items{flex:1;overflow-y:auto;padding:8px 28px}
+.order-cart-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px;padding:20px 0;border-bottom:1px solid rgba(90,10,12,.13)}
+.order-cart-item-info h3{font-size:1.18rem;line-height:1.2}
+.order-cart-item-info p{margin-top:6px;color:rgba(90,10,12,.68);font-size:.82rem}
+.order-cart-quantity{display:flex;align-items:center;gap:12px;padding:5px;border:1px solid rgba(90,10,12,.2);border-radius:999px}
+.order-cart-quantity button{display:grid;width:30px;height:30px;place-items:center;border:0;border-radius:50%;background:rgba(90,10,12,.08);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.order-cart-quantity span{min-width:18px;text-align:center;font-weight:800}
+.order-cart-remove{grid-column:1/-1;justify-self:start;border:0;background:transparent;color:#9d3028;font:inherit;font-size:.75rem;text-decoration:underline;cursor:pointer}
+.order-cart-footer{padding:20px 28px 28px;border-top:1px solid rgba(90,10,12,.14);background:rgba(255,255,255,.35)}
+.order-cart-clear{display:block;margin:0 0 18px auto;border:0;background:transparent;color:rgba(90,10,12,.7);font:inherit;font-size:.76rem;text-decoration:underline;cursor:pointer}
+.order-cart-total{display:flex;align-items:center;justify-content:space-between;font-size:1rem}
+.order-cart-total strong{font-family:var(--f-display);font-size:1.45rem;color:var(--spice)}
+.order-cart-checkout{display:flex;width:100%;align-items:center;justify-content:space-between;margin-top:18px;padding:15px 18px;border:0;border-radius:8px;background:var(--ink);color:var(--cream);font:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
+.order-cart-checkout span{font-size:1.2rem}
+.order-cart-footer p{margin-top:10px;color:rgba(90,10,12,.65);font-size:.72rem;text-align:center}
+.order-cart-empty{display:grid;flex:1;place-content:center;gap:16px;text-align:center}
+.order-cart-empty button{padding:12px 18px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);font:inherit;font-weight:700;cursor:pointer}
 @keyframes whatsapp-pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.65);opacity:0}}
 
 .rv{opacity:0;transform:translateY(44px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
@@ -388,5 +415,11 @@ footer{background:linear-gradient(110deg,#1d0808,var(--ink2));padding:42px var(-
   nav .btn{padding:8px 8px;font-size:.56rem}
   .steps{grid-template-columns:1fr}
   .about-features{grid-template-columns:1fr}
+  .order-cart-launch{right:14px;bottom:94px;padding:10px 12px}
+  .order-cart-overlay{align-items:flex-end}
+  .order-cart-panel{height:min(92vh,760px);border-radius:22px 22px 0 0}
+  .order-cart-header{padding:22px 20px 18px}
+  .order-cart-items{padding:8px 20px}
+  .order-cart-footer{padding:16px 20px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.mask>span{opacity:1;transform:none}}

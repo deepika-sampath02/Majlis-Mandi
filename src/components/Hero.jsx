@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { scenes, ASSETS } from '../data'
-import { orderDishOnWhatsApp } from '../whatsapp.js'
+import { useOrderCart } from './OrderCart.jsx'
 import ImgLayer from './ImgLayer.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -43,6 +43,7 @@ const createEvenOrbit = (count, verticalScale) => {
 }
 
 export default function Hero({ ready = true }) {
+  const { addItem } = useOrderCart()
   const root = useRef(null)
   const timeline = useRef(null)
   const selectedSlide = useRef(0)
@@ -326,7 +327,7 @@ export default function Hero({ ready = true }) {
                 <p className="card-desc">{s.desc}</p>
                 <div className="card-bottom">
                   <span className="card-price">{s.price}</span>
-                  <button className="card-btn" type="button" aria-label={`Add ${s.name} to order`} title={`Add ${s.name} to order`} onClick={() => orderDishOnWhatsApp(s)}>
+                  <button className="card-btn" type="button" aria-label={`Add ${s.name} to order`} title={`Add ${s.name} to order`} onClick={() => addItem(s)}>
                     Add to order
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </button>
