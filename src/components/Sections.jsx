@@ -21,17 +21,17 @@ export function Loader() {
 }
 
 const PAGE_LINKS = [
-  ['home', 'Home', '/'],
-  ['about', 'About', '/about'],
-  ['services', 'Service', '/services'],
-  ['menu', 'Menu', '/menu'],
-  ['contact', 'Contact', '/contact'],
+  ['home', 'Home', import.meta.env.BASE_URL],
+  ['about', 'About', `${import.meta.env.BASE_URL}about/`],
+  ['services', 'Service', `${import.meta.env.BASE_URL}services/`],
+  ['menu', 'Menu', `${import.meta.env.BASE_URL}menu/`],
+  ['contact', 'Contact', `${import.meta.env.BASE_URL}contact/`],
 ]
 
 export function Nav({ activePage = 'home' }) {
   return (
     <nav id="nav">
-      <a href="/" className="logo" aria-label="Majlis Mandi home">
+      <a href={import.meta.env.BASE_URL} className="logo" aria-label="Majlis Mandi home">
         <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" />
       </a>
       <div className="pill" id="pill">
@@ -344,17 +344,17 @@ export function Footer() {
     <footer id="footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <a href="/" aria-label="Majlis Mandi home" className="footer-logo">
+          <a href={import.meta.env.BASE_URL} aria-label="Majlis Mandi home" className="footer-logo">
             <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" loading="lazy" decoding="async" />
           </a>
           <p className="footer-phrase">Come hungry. Leave <em>full.</em></p>
         </div>
         <nav className="footer-nav" aria-label="Footer navigation">
-          <a href="/">Home</a>
-          <a href="/about">About</a>
-          <a href="/services">Services</a>
-          <a href="/menu">Menu</a>
-          <a href="/contact">Contact</a>
+          <a href={import.meta.env.BASE_URL}>Home</a>
+          <a href={`${import.meta.env.BASE_URL}about/`}>About</a>
+          <a href={`${import.meta.env.BASE_URL}services/`}>Services</a>
+          <a href={`${import.meta.env.BASE_URL}menu/`}>Menu</a>
+          <a href={`${import.meta.env.BASE_URL}contact/`}>Contact</a>
         </nav>
       </div>
       <div className="footer-wordmark" aria-hidden="true">Majlis Mandi</div>

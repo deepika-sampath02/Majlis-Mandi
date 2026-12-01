@@ -4,15 +4,16 @@ import { Footer, MenuSection, Nav } from './Sections.jsx'
 const PHONE = '+9486217041'
 const PHONE_LINK = 'tel:+9486217041'
 const ADDRESS = 'Periyarnagar, Opposite AC Bus Stop, Cuddalore Main Road, Vriddhachalam-606001, Tamil Nadu'
+const SITE_BASE = import.meta.env.BASE_URL
 
 function PageHero({ title }) {
   return (
     <header className="page-hero">
-      <img className="page-hero-image" src={`${import.meta.env.BASE_URL}images/dish-1.webp`} alt="" aria-hidden="true" />
+      <img className="page-hero-image" src={`${SITE_BASE}images/dish-1.webp`} alt="" aria-hidden="true" />
       <div className="page-hero-copy">
-        <img className="page-hero-logo" src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" />
+        <img className="page-hero-logo" src={`${SITE_BASE}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" />
         <h1>{title}</h1>
-        <p><a href="/">Home</a><span aria-hidden="true">/</span>{title}</p>
+        <p><a href={SITE_BASE}>Home</a><span aria-hidden="true">/</span>{title}</p>
       </div>
     </header>
   )
@@ -32,11 +33,11 @@ function AboutPage() {
             <h2>Welcome to <em>Majlis Mandi</em></h2>
             <p>At Majlis Mandi, we bring the warmth of Arabian hospitality to Vriddhachalam. Our food is inspired by the tradition of gathering around a generous table, sharing fragrant rice, fire-kissed meats and the stories that come with them.</p>
             <p>We prepare every meal with carefully chosen spices and a little patience. From a quick lunch to a family celebration, our aim is simple: make every visit feel welcoming, satisfying and worth sharing.</p>
-            <a className="page-cta" href="/menu">Explore our menu <span aria-hidden="true">→</span></a>
+            <a className="page-cta" href={`${SITE_BASE}menu/`}>Explore our menu <span aria-hidden="true">→</span></a>
           </div>
           <div className="about-photos">
-            <img className="about-photo-main" src={`${import.meta.env.BASE_URL}images/about-1.webp`} alt="The welcoming dining space at Majlis Mandi" />
-            <img className="about-photo-inset" src={`${import.meta.env.BASE_URL}images/about-2.webp`} alt="A family dining area" loading="lazy" />
+            <img className="about-photo-main" src={`${SITE_BASE}images/about-1.webp`} alt="The welcoming dining space at Majlis Mandi" />
+            <img className="about-photo-inset" src={`${SITE_BASE}images/about-2.webp`} alt="A family dining area" loading="lazy" />
           </div>
         </div>
       </section>
