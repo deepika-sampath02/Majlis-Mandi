@@ -103,12 +103,12 @@ export function About() {
 }
 
 const DISHES = [
-  ['Chicken Mandi', 'Chicken mandi served with fragrant rice and house accompaniments.', '₹300', 'food3.webp'],
-  ['Chicken Creamy Mandi', 'Chicken mandi finished with a rich, creamy house sauce.', '₹350', 'chicken-creamy-mandi.png'],
-  ['Al Faham BBQ', 'Charcoal-grilled chicken with smoky spices and a bright house dip.', '₹180', 'al-faham-bbq.png'],
-  ['Chicken Tikka', 'Juicy chicken tikka with smoky char and fresh mint chutney.', '₹220', 'chicken-tikka.png'],
-  ['Grilled Mutton Mandi', 'Slow-roasted mutton served over aromatic mandi rice.', '₹450', 'roasted-mutton-mandi.png'],
-  ['Green Chilly Mandi', 'Chicken mandi with a lively green chilli flavour.', '₹350', 'green-chilly-mandi.png'],
+  ['Chicken Mandi', '₹300', 'food3.webp'],
+  ['Chicken Creamy Mandi', '₹350', 'chicken-creamy-mandi.png'],
+  ['Al Faham BBQ', '₹180', 'al-faham-bbq.png'],
+  ['Chicken Tikka', '₹220', 'chicken-tikka.png'],
+  ['Grilled Mutton Mandi', '₹450', 'roasted-mutton-mandi.png'],
+  ['Green Chilly Mandi', '₹350', 'green-chilly-mandi.png'],
 ]
 
 export function Dishes() {
@@ -127,13 +127,12 @@ export function Dishes() {
             <p className="rv" style={{ '--d': 2 }}>From traditional mandi to smoky charcoal-grilled favourites, discover the signature dishes that make every gathering special.</p>
           </div>
           <div id="dlist">
-            {DISHES.map(([name, description, price, image], i) => (
+            {DISHES.map(([name, price, image], i) => (
               <div className="drow" data-img={`${import.meta.env.BASE_URL}images/${image}`} key={name}>
                 <span className="i">{String(i + 1).padStart(2, '0')}</span>
                 <img className="drow-thumb" src={`${import.meta.env.BASE_URL}images/${image}`} alt={name} loading="lazy" decoding="async" />
                 <div className="drow-info">
                   <h3>{name}</h3>
-                  <p>{description}</p>
                 </div>
                 <span className="drow-price">{price}</span>
                 <button className="drow-order-btn" type="button" aria-label={`Add ${name} to order`} title={`Add ${name} to order`} onClick={() => orderDishOnWhatsApp({ name, price })}>

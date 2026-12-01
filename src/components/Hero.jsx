@@ -47,6 +47,8 @@ export default function Hero({ ready = true }) {
   const timeline = useRef(null)
   const selectedSlide = useRef(0)
   const transition = useRef(null)
+  const platterState = useRef(null)
+  const renderPlatter = useRef(null)
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -56,7 +58,7 @@ export default function Hero({ ready = true }) {
       const spinEl = q('.platter-spin')[0]
       const foods = q('.food')
       const dots = q('.dot')
-      const state = { spin: 0, tilt: 56 }
+      const state = { spin: 0, introSpin: 0, tilt: 56 }
       const orbitCache = new Map()
       let stageWidth = 0
       let foodSizes = []
@@ -69,7 +71,7 @@ export default function Hero({ ready = true }) {
       // ---------- projection: places upright dishes on the rotating, tilted platter ----------
       const render = () => {
         const W = stageWidth
-        const S = state.spin
+        const S = state.spin + state.introSpin
         const tilt = state.tilt
         const tiltRad = (tilt * Math.PI) / 180
         // platter itself: real CSS 3D (perspective on .stage), rotating around its own centre
@@ -93,6 +95,8 @@ export default function Hero({ ready = true }) {
           el.style.zIndex = String(10 + Math.round(front * 100))
         })
       }
+      platterState.current = state
+      renderPlatter.current = render
       const updateDots = (progress) => {
         const idx = clamp(Math.round(progress * T), 0, N - 1)
         selectedSlide.current = idx
@@ -181,6 +185,8 @@ export default function Hero({ ready = true }) {
     return () => {
       if (transition.current) transition.current.kill()
       timeline.current = null
+      platterState.current = null
+      renderPlatter.current = null
       ctx.revert()
     }
   }, [])
@@ -206,6 +212,19 @@ export default function Hero({ ready = true }) {
         ease: 'power3.out',
         delay: 0.5,
       })
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.delayedCall(2, () => {
+          const state = platterState.current
+          const render = renderPlatter.current
+          if (!state || !render) return
+          gsap.to(state, {
+            introSpin: 360,
+            duration: 3.2,
+            ease: 'power1.inOut',
+            onUpdate: render,
+          })
+        })
+      }
     }, root)
     return () => {
       ctx.revert()
