@@ -44,8 +44,8 @@ body.ready .loader{transform:translateY(-100%)}
 .btn:hover svg{transform:translateX(5px)}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:9px var(--pad);background:rgba(117,0,10,.96);transition:padding .5s,background .5s}
-nav.scrolled{padding-top:8px;padding-bottom:8px;background:rgba(117,0,10,.96);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:9px var(--pad);background:rgba(7,8,8,.97);transition:padding .5s,background .5s}
+nav.scrolled{padding-top:8px;padding-bottom:8px;background:rgba(7,8,8,.97);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.12)}
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:900;font-size:1.35rem;letter-spacing:-.02em}
 .logo svg{width:34px;height:34px;color:var(--saffron)}
 .logo img{height:52px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}

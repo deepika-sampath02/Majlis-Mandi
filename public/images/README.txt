@@ -25,7 +25,8 @@ CONTENTS
 1. PROJECT OVERVIEW
 -------------------
 
-Majlis Mandi is a responsive restaurant website. Its page includes:
+Majlis Mandi is a responsive restaurant website with Home, About, Services,
+Menu, and Contact pages. The home page includes:
 
   - An animated, scroll-controlled food hero
   - About content and restaurant interior photos
@@ -57,10 +58,13 @@ Run commands from the project root (the folder containing package.json).
     React application entry point.
 
   src/App.jsx
-    Main page composition and section order.
+    Page selection and home page composition.
 
   src/components/Hero.jsx
     Animated hero and rotating food presentation.
+
+  src/components/Pages.jsx
+    Standalone About, Services, Menu, and Contact page content.
 
   src/components/Sections.jsx
     About, dishes, menu, team, reviews, contact, and footer.
@@ -76,6 +80,9 @@ Run commands from the project root (the folder containing package.json).
 
   src/site.css
     Site styles and responsive layouts.
+
+  src/pages.css
+    Standalone page layouts and responsive styles.
 
   public/images/
     Website photos, logos, and food images. Replace these files to update

@@ -20,20 +20,26 @@ export function Loader() {
   )
 }
 
-export function Nav() {
+const PAGE_LINKS = [
+  ['home', 'Home', '/'],
+  ['about', 'About', '/about'],
+  ['services', 'Service', '/services'],
+  ['menu', 'Menu', '/menu'],
+  ['contact', 'Contact', '/contact'],
+]
+
+export function Nav({ activePage = 'home' }) {
   return (
     <nav id="nav">
-      <a href="#home" className="logo">
+      <a href="/" className="logo" aria-label="Majlis Mandi home">
         <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" />
       </a>
       <div className="pill" id="pill">
-        <a href="#home" className="on">Home</a>
-        <a href="#about">About</a>
-        <a href="#dishes">Service</a>
-        <a href="#menu">Menu</a>
-        <a href="#contact">Contact</a>
+        {PAGE_LINKS.map(([id, label, href]) => (
+          <a href={href} className={activePage === id ? 'on' : undefined} aria-current={activePage === id ? 'page' : undefined} key={id}>{label}</a>
+        ))}
       </div>
-      <a href="#contact" className="btn"><span>Enquiry now</span></a>
+      <a href="tel:+9486217041" className="btn"><span>Enquiry now</span></a>
     </nav>
   )
 }
@@ -152,7 +158,7 @@ export function Dishes() {
 
 const MENU = {
   p1: ['Peri Peri Al Fahm', 'Classic Al Fahm', 'Green Chilli Al Fahm', 'Turkish Al Fahm', 'Honey Chilli Al Fahm', 'Shawaya'],
-  p2: ['Chicken Mandi', 'Mutton Mandi', 'Beef Mandi', 'Chicken Madfoon', 'Platter, 4 people', 'Platter, 6 people'],
+  p2: ['Chicken Mandi', 'Mutton Mandi', 'Beef Mandi', 'Lamb Madfoon', 'Chicken Madfoon', 'Platter, 4 people', 'Platter, 6 people'],
   p3: ['Galaxy Shake', 'Nutella Shake', 'Brownie Shake', 'Dairy Milk Shake'],
 }
 const TABS = [['p1', 'Al Fahm'], ['p2', 'Mandi'], ['p3', 'Shakes']]
@@ -176,7 +182,7 @@ export function MenuSection() {
           <div className={'panel' + (tab === id ? ' on' : '')} id={id} key={id}>
             {items.map((name, i) => (
               <div className="mi" style={{ '--i': i }} key={name}>
-                <h4>{name}</h4><span className="dots" /><b>00</b>
+                <h4>{name}</h4><span className="dots" />
               </div>
             ))}
           </div>
@@ -338,17 +344,17 @@ export function Footer() {
     <footer id="footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <a href="#home" aria-label="Majlis Mandi home" className="footer-logo">
+          <a href="/" aria-label="Majlis Mandi home" className="footer-logo">
             <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" loading="lazy" decoding="async" />
           </a>
           <p className="footer-phrase">Come hungry. Leave <em>full.</em></p>
         </div>
         <nav className="footer-nav" aria-label="Footer navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#menu">Menu</a>
-          <a href="#dishes">Specialties</a>
-          <a href="#contact">Contact</a>
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/menu">Menu</a>
+          <a href="/contact">Contact</a>
         </nav>
       </div>
       <div className="footer-wordmark" aria-hidden="true">Majlis Mandi</div>

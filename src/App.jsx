@@ -3,10 +3,11 @@ import Hero from './components/Hero.jsx'
 import {
   Loader, Nav, Marquee, About, Dishes, MenuSection, ChefsAndReviews, ContactSection, Footer,
 } from './components/Sections.jsx'
+import ContentPage from './components/Pages.jsx'
 import WhatsAppFab from './components/WhatsAppFab.jsx'
 import useSiteMotion from './hooks/useSiteMotion.js'
 
-export default function App() {
+function HomePage() {
   const [ready, setReady] = useState(false)
 
   // lift the loader once everything has loaded, then start the hero intro
@@ -22,7 +23,7 @@ export default function App() {
   return (
     <>
       <Loader />
-      <Nav />
+      <Nav activePage="home" />
       <Hero ready={ready} />
       <main>
         <Marquee />
@@ -36,4 +37,19 @@ export default function App() {
       <WhatsAppFab />
     </>
   )
+}
+
+export default function App() {
+  const page = window.location.pathname.replace(/\/+$/, '').split('/').pop().toLowerCase()
+
+  if (['about', 'services', 'menu', 'contact'].includes(page)) {
+    return (
+      <>
+        <ContentPage page={page} />
+        <WhatsAppFab />
+      </>
+    )
+  }
+
+  return <HomePage />
 }
