@@ -102,6 +102,10 @@ main section{padding-top:clamp(60px,8vw,110px);padding-bottom:clamp(60px,8vw,110
 .drow-info h3{font-size:clamp(1.25rem,1.9vw,1.55rem);transition:color .4s}
 .drow-info p{margin-top:3px;font-size:clamp(.95rem,1.15vw,1.05rem);line-height:1.4;color:var(--muted)}
 .drow-price{min-width:72px;padding-left:16px;border-left:1px solid var(--line);color:var(--saffron);font-family:var(--f-display);font-weight:700;text-align:right}
+.drow-order-btn,.menu-order-btn{display:grid;width:40px;height:40px;flex:none;place-items:center;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.drow-order-btn svg,.menu-order-btn svg{width:17px;height:17px}
+.drow-order-btn{margin-left:auto;border-color:rgba(243,232,208,.55);color:var(--cream)}
+.drow-order-btn:hover{border-color:var(--saffron);background:var(--saffron);color:var(--ink)}
 .drow:hover{padding-left:22px}
 .drow:hover h3{color:var(--saffron)}
 .peek{position:fixed;left:0;top:0;width:min(32vw,420px);aspect-ratio:4/3;z-index:60;pointer-events:none;border-radius:12px;overflow:hidden;background:#f3e8d0;display:grid;place-items:center;color:var(--muted);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:0;scale:.8;transition:opacity .4s,scale .4s;box-shadow:0 30px 60px rgba(0,0,0,.5)}
@@ -146,12 +150,14 @@ main section{padding-top:clamp(60px,8vw,110px);padding-bottom:clamp(60px,8vw,110
 .tab.on,.tab:hover{background:transparent;color:var(--ink);border-bottom-color:#b50812}
 .panel{display:none;max-width:1000px;margin:0 auto;grid-template-columns:1fr 1fr;gap:0 60px}
 .panel.on{display:grid}
-.mi{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(22px)}
+.mi{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(22px)}
 .panel.on .mi{animation:rise .8s var(--ease) forwards;animation-delay:calc(var(--i)*70ms)}
 @keyframes rise{to{opacity:1;transform:none}}
 .mi h4{font-size:clamp(1.2rem,1.5vw,1.4rem);font-weight:700}
 .mi .dots{flex:1;border-bottom:2px dotted rgba(90,10,12,.2);transform:translateY(-4px)}
 .mi b{font-family:var(--f-display);font-style:italic;color:var(--saffron);font-weight:500}
+.menu-order-btn{border-color:rgba(90,10,12,.28);color:var(--spice)}
+.menu-order-btn:hover{border-color:var(--spice);background:var(--spice);color:#fff}
 
 .team-title{text-align:center}
 .chefs::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:#b50812}
@@ -159,10 +165,17 @@ main section{padding-top:clamp(60px,8vw,110px);padding-bottom:clamp(60px,8vw,110
 .team-heading em{color:var(--spice);font-style:italic}
 .team-heading::before,.team-heading::after{content:"";flex:0 0 clamp(24px,4vw,48px);height:1px;background:#b40e20}
 .team-heading span{min-width:0}
-.chefs .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
-.chef{padding:24px 20px 28px;background:#fff;text-align:center;box-shadow:0 12px 30px rgba(90,10,12,.08)}
-.chef .arch{position:relative;width:min(100%,240px);height:300px;margin:0 auto 20px;border:0;border-radius:50%;background:transparent}
-.chef .arch img{object-fit:cover;object-position:center top}
+.chefs .row{overflow:hidden;margin-top:36px}
+.chef-track{display:flex;width:max-content;gap:24px;animation:chef-train 14s linear infinite}
+.chef-track:hover{animation-play-state:paused}
+.chef-set{display:flex;flex:none;gap:24px}
+@keyframes chef-train{to{transform:translateX(calc(-50% - 12px))}}
+.chef{width:clamp(280px,28vw,390px);flex:none;padding:24px 20px 28px;background:#fff;text-align:center;box-shadow:0 12px 30px rgba(90,10,12,.08);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.chef:hover{transform:translateY(-12px) scale(1.035);box-shadow:0 22px 45px rgba(90,10,12,.18)}
+.chef .arch{position:relative;width:min(100%,240px);height:300px;margin:0 auto 20px;border:0;border-radius:50%;background:transparent;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.chef:hover .arch{transform:scale(1.08);box-shadow:0 16px 30px rgba(90,10,12,.22)}
+.chef .arch img{object-fit:cover;object-position:center top;transition:transform .65s var(--ease),filter .45s var(--ease)}
+.chef:hover .arch img{transform:scale(1.12);filter:saturate(1.08) contrast(1.03)}
 .chef h4{font-size:1.2rem}
 .chef p{font-size:.82rem;color:rgba(90,10,12,.6)}
 
@@ -339,9 +352,13 @@ footer{background:linear-gradient(110deg,#1d0808,var(--ink2));padding:42px var(-
   .contact-map{height:320px}
   .arches{height:440px}
   .panel{grid-template-columns:1fr}
-  .drow{gap:12px}
+  .drow{gap:12px;flex-wrap:wrap}
   .drow-thumb{width:88px;height:56px}
   .drow-price{min-width:60px;padding-left:10px}
+  .drow-order-btn{margin-left:auto}
+  .mi{flex-wrap:wrap;gap:10px}
+  .mi h4{flex:1 1 auto}
+  .mi .dots{min-width:12px}
   form{grid-template-columns:1fr}
   .peek{display:none}
   .footer-top{align-items:flex-start;flex-direction:column}

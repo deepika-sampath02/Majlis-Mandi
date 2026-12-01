@@ -3,6 +3,7 @@ import { Footer, MenuSection, Nav } from './Sections.jsx'
 
 const PHONE = '+9486217041'
 const PHONE_LINK = 'tel:+9486217041'
+const WHATSAPP_PHONE = '919360321472'
 const ADDRESS = 'Periyarnagar, Opposite AC Bus Stop, Cuddalore Main Road, Vriddhachalam-606001, Tamil Nadu'
 const SITE_BASE = import.meta.env.BASE_URL
 
@@ -134,8 +135,23 @@ function ServicesPage() {
 }
 
 function ContactPage() {
-  const mapsQuery = encodeURIComponent(ADDRESS)
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`
+  const sendWhatsAppMessage = (event) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const name = String(formData.get('name') || '').trim()
+    const phone = String(formData.get('phone') || '').trim()
+    const topic = String(formData.get('topic') || '').trim()
+    const message = String(formData.get('message') || '').trim()
+    const lines = [
+      `Hello Majlis Mandi! My name is ${name}.`,
+      phone ? `My phone number is ${phone}.` : '',
+      `I'm contacting you about: ${topic}.`,
+      '',
+      message,
+    ].filter((line, index) => line || index === 3)
+    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`
+    window.location.assign(url)
+  }
 
   return (
     <section className="page-section contact-page-section">
@@ -143,7 +159,7 @@ function ContactPage() {
         <div className="page-heading">
           <Eyebrow>Get in touch</Eyebrow>
           <h2>We'd love to hear from you</h2>
-          <p>Planning a visit or have a question? Give our team a call.</p>
+          <p>Send us a message and continue the conversation with our team on WhatsApp.</p>
         </div>
         <div className="contact-page-grid">
           <div className="contact-info-card">
@@ -161,15 +177,37 @@ function ContactPage() {
             </article>
             <a className="page-cta" href={PHONE_LINK}>Enquiry now <span aria-hidden="true">→</span></a>
           </div>
-          <div className="page-map">
-            <iframe
-              title="Map showing Majlis Mandi in Vriddhachalam"
-              src={`https://maps.google.com/maps?q=${mapsQuery}&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <a href={mapsUrl} target="_blank" rel="noreferrer">Open in Google Maps</a>
-          </div>
+          <form className="contact-message-form" onSubmit={sendWhatsAppMessage}>
+            <h3>Start a conversation</h3>
+            <p className="contact-form-intro">Tell us a little about what you need and we'll be ready to help.</p>
+            <div className="contact-form-field">
+              <label htmlFor="contact-name">Your name</label>
+              <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="e.g. Sam" maxLength="80" required />
+            </div>
+            <div className="contact-form-field">
+              <label htmlFor="contact-phone">Phone number <span>(optional)</span></label>
+              <input id="contact-phone" name="phone" type="tel" autoComplete="tel" placeholder="For a call back" maxLength="30" />
+            </div>
+            <div className="contact-form-field contact-form-field-full">
+              <label htmlFor="contact-topic">What can we help with?</label>
+              <select id="contact-topic" name="topic" defaultValue="" required>
+                <option value="" disabled>Choose a topic</option>
+                <option>Placing an order</option>
+                <option>Table reservation</option>
+                <option>Catering or an event</option>
+                <option>Menu question</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div className="contact-form-field contact-form-field-full">
+              <label htmlFor="contact-message">Your message</label>
+              <textarea id="contact-message" name="message" placeholder="How can our team help?" rows="5" maxLength="1000" required />
+            </div>
+            <button className="contact-form-submit" type="submit">
+              Continue to WhatsApp <span aria-hidden="true">→</span>
+            </button>
+            <p className="contact-form-note">WhatsApp will open with your message ready. Review it and tap Send to start the chat.</p>
+          </form>
         </div>
       </div>
     </section>

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import Photo from './Photo.jsx'
+import { orderDishOnWhatsApp } from '../whatsapp.js'
 
-/* Everything below the hero: the original Majlis Mandi page, kept as it was.
-   Copy, prices, names and numbers are placeholders. */
+/* Everything below the hero for the Majlis Mandi page. */
 
 const Arrow = ({ size }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={size ? { width: size, height: size } : undefined}>
@@ -45,7 +45,7 @@ export function Nav({ activePage = 'home' }) {
 }
 
 export function Marquee() {
-  const items = ['Fire-pit mandi', 'Al Fahm', 'Madfoon', 'Shawaya', 'Saffron rice']
+  const items = ['Mandi Specials', 'BBQ & Grill', 'Kebabs', 'Biryanis', 'Shawarma', 'Rice & Noodles', 'Chicken Starters', 'Gravies']
   return (
     <div className="marq">
       <div className="marq-in" id="marq">
@@ -103,10 +103,12 @@ export function About() {
 }
 
 const DISHES = [
-  ['Chicken Mandi', 'Aromatic saffron rice served with flavourful roasted chicken.', '₹349'],
-  ['Lamb Madfoon', 'Tender, slow-cooked lamb infused with rich traditional spices.', '₹549'],
-  ['Peri Peri Al Fahm', 'Charcoal-grilled chicken with a bold peri peri flavour.', '₹299'],
-  ['Family Platter', 'A generous feast designed for sharing with family and friends.', '₹1,299'],
+  ['Chicken Mandi', 'Chicken mandi served with fragrant rice and house accompaniments.', '₹300', 'food3.webp'],
+  ['Chicken Creamy Mandi', 'Chicken mandi finished with a rich, creamy house sauce.', '₹350', 'chicken-creamy-mandi.png'],
+  ['Al Faham BBQ', 'Charcoal-grilled chicken with smoky spices and a bright house dip.', '₹180', 'al-faham-bbq.png'],
+  ['Chicken Tikka', 'Juicy chicken tikka with smoky char and fresh mint chutney.', '₹220', 'chicken-tikka.png'],
+  ['Grilled Mutton Mandi', 'Slow-roasted mutton served over aromatic mandi rice.', '₹450', 'roasted-mutton-mandi.png'],
+  ['Green Chilly Mandi', 'Chicken mandi with a lively green chilli flavour.', '₹350', 'green-chilly-mandi.png'],
 ]
 
 export function Dishes() {
@@ -125,15 +127,18 @@ export function Dishes() {
             <p className="rv" style={{ '--d': 2 }}>From traditional mandi to smoky charcoal-grilled favourites, discover the signature dishes that make every gathering special.</p>
           </div>
           <div id="dlist">
-            {DISHES.map(([name, description, price], i) => (
-              <div className="drow" data-img={`${import.meta.env.BASE_URL}images/dish-${i + 1}.webp`} key={name}>
+            {DISHES.map(([name, description, price, image], i) => (
+              <div className="drow" data-img={`${import.meta.env.BASE_URL}images/${image}`} key={name}>
                 <span className="i">{String(i + 1).padStart(2, '0')}</span>
-                <img className="drow-thumb" src={`${import.meta.env.BASE_URL}images/dish-${i + 1}.webp`} alt={name} loading="lazy" decoding="async" />
+                <img className="drow-thumb" src={`${import.meta.env.BASE_URL}images/${image}`} alt={name} loading="lazy" decoding="async" />
                 <div className="drow-info">
                   <h3>{name}</h3>
                   <p>{description}</p>
                 </div>
                 <span className="drow-price">{price}</span>
+                <button className="drow-order-btn" type="button" aria-label={`Add ${name} to order`} title={`Add ${name} to order`} onClick={() => orderDishOnWhatsApp({ name, price })}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </button>
               </div>
             ))}
           </div>
@@ -157,11 +162,78 @@ export function Dishes() {
 }
 
 const MENU = {
-  p1: ['Peri Peri Al Fahm', 'Classic Al Fahm', 'Green Chilli Al Fahm', 'Turkish Al Fahm', 'Honey Chilli Al Fahm', 'Shawaya'],
-  p2: ['Chicken Mandi', 'Mutton Mandi', 'Beef Mandi', 'Lamb Madfoon', 'Chicken Madfoon', 'Platter, 4 people', 'Platter, 6 people'],
-  p3: ['Galaxy Shake', 'Nutella Shake', 'Brownie Shake', 'Dairy Milk Shake'],
+  p1: [
+    ['Chicken Mandi', '₹300'],
+    ['Green Chilly Mandi', '₹350'],
+    ['Chicken Creamy Mandi', '₹350'],
+    ['Mutton Mandi Juicy', '₹400'],
+    ['Mutton Mandi Creamy', '₹450'],
+    ['Roasted Mutton Mandi', '₹450'],
+  ],
+  p2: [
+    ['Al Faham BBQ', '₹180'],
+    ['Pepper BBQ', '₹180'],
+    ['Mexican BBQ', '₹180'],
+    ['Chilli BBQ', '₹180'],
+    ['Tandoori', '₹200'],
+  ],
+  p3: [
+    ['Chicken Tikka', '₹220'],
+    ['Malai Tikka', '₹250'],
+    ['Chicken Hariyali Kebab', '₹240'],
+    ['Chicken Akbari Kebab', '₹270'],
+  ],
+  p4: [
+    ['Chicken Biryani', '₹200'],
+    ['Mutton Biryani', '₹280'],
+    ['Prawn Biryani', '₹260'],
+    ['Egg Biryani', '₹160'],
+    ['Plain Biryani', '₹150'],
+  ],
+  p5: [
+    ['Arabian Shawarma Roll', '₹130'],
+    ['Special Shawarma Roll', '₹160'],
+    ['Mexican Shawarma Roll', '₹150'],
+    ['Mexican Special Shawarma Roll', '₹170'],
+    ['Plate Shawarma', '₹200'],
+    ['Special Plate Shawarma', '₹240'],
+  ],
+  p6: [
+    ['Chicken Fried Rice', '₹180'],
+    ['Schezwan Chicken Rice', '₹200'],
+    ['Egg Fried Rice', '₹140'],
+    ['Chicken Noodles', '₹180'],
+    ['Schezwan Chicken Noodles', '₹200'],
+    ['Mixed Noodles', '₹250'],
+  ],
+  p7: [
+    ['Chicken 65 (Boneless)', '₹170'],
+    ['Chicken Lollipop', '₹180'],
+    ['Chilli Chicken Dry', '₹220'],
+    ['Chicken Pepper Dry', '₹200'],
+    ['Chicken Manchurian', '₹200'],
+    ['Garlic Chicken', '₹250'],
+  ],
+  p8: [
+    ['Chicken Masala', '₹200'],
+    ['Chicken Chettinad Masala', '₹230'],
+    ['Chicken Kadai Masala', '₹250'],
+    ['Chicken Butter Masala', '₹270'],
+    ['Chicken Pepper Masala', '₹250'],
+    ['Mutton Masala', '₹300'],
+    ['Prawn Masala', '₹260'],
+  ],
 }
-const TABS = [['p1', 'Al Fahm'], ['p2', 'Mandi'], ['p3', 'Shakes']]
+const TABS = [
+  ['p1', 'Mandi Specials'],
+  ['p2', 'BBQ & Grill'],
+  ['p3', 'Kebabs'],
+  ['p4', 'Biryanis'],
+  ['p5', 'Shawarma'],
+  ['p6', 'Rice & Noodles'],
+  ['p7', 'Chicken Starters'],
+  ['p8', 'Gravies'],
+]
 
 export function MenuSection() {
   const [tab, setTab] = useState('p1')
@@ -180,9 +252,12 @@ export function MenuSection() {
         </div>
         {Object.entries(MENU).map(([id, items]) => (
           <div className={'panel' + (tab === id ? ' on' : '')} id={id} key={id}>
-            {items.map((name, i) => (
+            {items.map(([name, price], i) => (
               <div className="mi" style={{ '--i': i }} key={name}>
-                <h4>{name}</h4><span className="dots" />
+                <h4>{name}</h4><span className="dots" /><b>{price}</b>
+                <button className="menu-order-btn" type="button" aria-label={`Add ${name} to order`} title={`Add ${name} to order`} onClick={() => orderDishOnWhatsApp({ name, price })}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </button>
               </div>
             ))}
           </div>
@@ -193,16 +268,21 @@ export function MenuSection() {
 }
 
 const SAMPLE_REVIEWS = [
-  { name: 'Mohammed Hisham', initials: 'MH', quote: 'The chicken mandi is fragrant and tender, with plenty of spiced rice to share.', image: 'chef-1.webp' },
-  { name: 'Aleef', initials: 'A', quote: 'A lovely spot for a family meal. The generous platter makes it easy for everyone to find a favorite.', image: 'chef-1.webp' },
-  { name: 'Meenakshi', initials: 'M', quote: 'The slow-cooked lamb is full of flavor, and the relaxed atmosphere makes you want to linger.', image: 'chef-2.webp' },
-  { name: 'Sona', initials: 'S', quote: 'The peri peri chicken has a great smoky flavor, with just the right amount of spice.', image: 'chef-3.webp' },
-  { name: 'Gokul', initials: 'G', quote: 'A generous meal and a welcoming place to sit, share food, and catch up.', image: 'chef-1.webp' },
-  { name: 'Elangovan', initials: 'E', quote: 'The rice is full of flavor, and the platter is a great way to try a little of everything.', image: 'chef-3.webp' },
+  { name: 'Mohammed Hisham', initials: 'MH', quote: 'The chicken mandi is fragrant and tender, with plenty of spiced rice to share.', image: 'review-mohammed-hisham.png' },
+  { name: 'Aleef', initials: 'A', quote: 'A lovely spot for a family meal. The generous platter makes it easy for everyone to find a favorite. 😊🍽️', image: 'review-aleef.png' },
+  { name: 'Meenakshi', initials: 'M', quote: 'The slow-cooked lamb is full of flavor, and the relaxed atmosphere makes you want to linger. 😋✨', image: 'review-meenakshi.png' },
+  { name: 'Sona', initials: 'S', quote: 'The peri peri chicken has a great smoky flavor, with just the right amount of spice.', image: 'review-sona.png' },
+  { name: 'Gokul', initials: 'G', quote: 'A generous meal and a welcoming place to sit, share food, and catch up.', image: 'review-gokul.png' },
+  { name: 'Elangovan', initials: 'E', quote: 'The rice is full of flavor, and the platter is a great way to try a little of everything.', image: 'review-elangovan.png' },
 ]
 
 export function ChefsAndReviews() {
   const [activeReview, setActiveReview] = useState(2)
+  const team = [
+    ['Sauli Kangro', 'Head chef'],
+    ['Ashwin', 'Pit master'],
+    ['Mahammed Ajeesh', 'Founder'],
+  ]
   const visibleReviews = [-1, 0, 1].map((offset) => {
     const index = (activeReview + offset + SAMPLE_REVIEWS.length) % SAMPLE_REVIEWS.length
     return { ...SAMPLE_REVIEWS[index], index, offset }
@@ -218,17 +298,19 @@ export function ChefsAndReviews() {
         <div className="wrap">
           <div className="team-title"><h2 className="team-heading rv"><span>The People <em>Behind</em> Every Plate</span></h2></div>
           <div className="row">
-            {[
-              ['Sauli Kangro', 'Head chef'],
-              ['Ashwin', 'Pit master'],
-              ['Mahammed Ajeesh', 'Founder'],
-            ].map(([name, role], i) => (
-              <div className="chef rv" style={{ '--d': i }} key={role}>
-                <div className="arch">Photo<Photo file={`chef-${i + 1}.webp`} /></div>
-                <h4>{name}</h4>
-                <p>{role}</p>
-              </div>
-            ))}
+            <div className="chef-track" aria-label="Majlis Mandi team">
+              {[0, 1].map((copy) => (
+                <div className="chef-set" aria-hidden={copy === 1 ? 'true' : undefined} key={copy}>
+                  {team.map(([name, role], i) => (
+                    <div className="chef" style={{ '--d': i }} key={`${copy}-${role}`}>
+                      <div className="arch rv" style={{ '--d': i }}>Photo<Photo file={`chef-${i + 1}.webp`} /></div>
+                      <h4>{name}</h4>
+                      <p>{role}</p>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

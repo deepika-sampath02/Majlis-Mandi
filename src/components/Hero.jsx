@@ -2,18 +2,16 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { scenes, ASSETS } from '../data'
+import { orderDishOnWhatsApp } from '../whatsapp.js'
 import ImgLayer from './ImgLayer.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
-// Scrubbed timeline. Slide i sits at t = i. The last stretch is the exit
-// where the hero hands over to the rest of the page.
+// Each dish is one step on the arrow-controlled timeline.
 const N = scenes.length
 const A = N - 1
-const FINAL_DISH_HOLD = 0.8
-const EXIT_START = A + FINAL_DISH_HOLD
-const T = EXIT_START + 1.2
+const T = A
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const createEvenOrbit = (count, verticalScale) => {
   const steps = 720
@@ -46,13 +44,11 @@ const createEvenOrbit = (count, verticalScale) => {
 
 export default function Hero({ ready = true }) {
   const root = useRef(null)
-  const trigger = useRef(null)
-  const introState = useRef(null)
+  const timeline = useRef(null)
+  const selectedSlide = useRef(0)
+  const transition = useRef(null)
 
   useLayoutEffect(() => {
-    const normalizer = ScrollTrigger.isTouch
-      ? ScrollTrigger.normalizeScroll({ allowNestedScroll: true })
-      : null
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(root.current)
       const isTouch = ScrollTrigger.isTouch
@@ -60,7 +56,7 @@ export default function Hero({ ready = true }) {
       const spinEl = q('.platter-spin')[0]
       const foods = q('.food')
       const dots = q('.dot')
-      const state = { spin: 0, tilt: 56, boost: 320 }
+      const state = { spin: 0, tilt: 56 }
       const orbitCache = new Map()
       let stageWidth = 0
       let foodSizes = []
@@ -73,7 +69,7 @@ export default function Hero({ ready = true }) {
       // ---------- projection: places upright dishes on the rotating, tilted platter ----------
       const render = () => {
         const W = stageWidth
-        const S = state.spin + state.boost
+        const S = state.spin
         const tilt = state.tilt
         const tiltRad = (tilt * Math.PI) / 180
         // platter itself: real CSS 3D (perspective on .stage), rotating around its own centre
@@ -97,37 +93,31 @@ export default function Hero({ ready = true }) {
           el.style.zIndex = String(10 + Math.round(front * 100))
         })
       }
-
       const updateDots = (progress) => {
-        const idx = clamp(Math.floor(progress * T), 0, N - 1)
+        const idx = clamp(Math.round(progress * T), 0, N - 1)
+        selectedSlide.current = idx
         dots.forEach((d, i) => d.classList.toggle('on', i === idx))
       }
 
-      // ---------- master scrubbed timeline ----------
-      const tl = gsap.timeline({
+      // ---------- master timeline, controlled by the slide arrows ----------
+      let tl
+      tl = gsap.timeline({
+        paused: true,
         defaults: { ease: 'none' },
-        onUpdate: render,
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: () => `+=${T * window.innerHeight}`,
-          pin: true,
-          scrub: ScrollTrigger.isTouch ? true : 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => updateDots(self.progress),
+        onUpdate: () => {
+          render()
+          updateDots(tl.progress())
         },
       })
-      trigger.current = tl.scrollTrigger
+      timeline.current = tl
 
-      // 1) PLATTER: rotates about its own centre, driven by scroll. Tilt eases for depth.
+      // 1) PLATTER: advances one dish position per selected slide.
       tl.to(state, { spin: T * (360 / ASSETS.foods.length), duration: T }, 0)
       tl.to(state, { tilt: 50, duration: A }, 0)
-      tl.to(state, { tilt: 63, duration: T - A }, A)
 
       // 2) BACKGROUND: crossfade between scenes + its OWN parallax (different speeds/axes)
       const bgs = q('.bg-scene')
-      for (let i = 1; i < N; i++) tl.to(bgs[i], { opacity: 1, duration: 0.7 }, i - 0.65)
+      for (let i = 1; i < N; i++) tl.to(bgs[i], { opacity: 1, duration: 0.65 }, i - 0.65)
       if (!isTouch) {
         tl.fromTo(q('.plaid.far'), { rotationX: 62, transformPerspective: 800, scale: 1.15, yPercent: 0 }, { rotationX: 47, scale: 1.8, yPercent: -16, duration: T }, 0)
         tl.fromTo(q('.plaid.near'), { x: 0, y: 0, scale: 1, rotation: 0 }, { x: -170, y: -90, scale: 1.4, rotation: -5, duration: T }, 0)
@@ -159,15 +149,7 @@ export default function Hero({ ready = true }) {
             : { rotationY: 0, x: 0, autoAlpha: 1, duration: 0.25, immediateRender: false }, t0)
       }
 
-      // 5) EXIT: platter swells, card/word leave, background settles into the next section colour
-      tl.to(q('.stage-wrap'), { scale: 1.5, yPercent: -14, duration: 1 }, EXIT_START + 0.2)
-      tl.to(words[N - 1], { yPercent: -30, autoAlpha: 0, duration: 0.5 }, EXIT_START + 0.25)
-      tl.to(panes[N - 1], { autoAlpha: 0, duration: 0.3 }, EXIT_START + 0.25)
-      tl.to(q('.card-wrap'), { yPercent: 40, autoAlpha: 0, duration: 0.6 }, EXIT_START + 0.25)
-      tl.to(q('.bg-next'), { opacity: 1, duration: 0.8 }, EXIT_START + 0.4)
-      tl.to([...q('.stage-wrap'), ...q('.scroll-hint')], { opacity: 0, duration: 0.5 }, EXIT_START + 0.7)
-
-      // ---------- non-scroll motion (independent of the scrub) ----------
+      // ---------- pointer motion for the menu card ----------
       // card: subtle 3D tilt that follows the pointer (independent of the platter)
       const card = q('.card')[0]
       let onMove
@@ -185,34 +167,29 @@ export default function Hero({ ready = true }) {
         card.addEventListener('pointerleave', onLeave)
       }
 
-      const onRefresh = () => { measure(); render() }
-      root.current.addEventListener('hero-render', render)
-      ScrollTrigger.addEventListener('refresh', onRefresh)
+      const onResize = () => { measure(); render() }
+      window.addEventListener('resize', onResize)
       measure()
       render()
       updateDots(0)
-      introState.current = state
-
       return () => {
         if (onMove) card.removeEventListener('pointermove', onMove)
         if (onLeave) card.removeEventListener('pointerleave', onLeave)
-        root.current.removeEventListener('hero-render', render)
-        ScrollTrigger.removeEventListener('refresh', onRefresh)
+        window.removeEventListener('resize', onResize)
       }
     }, root)
     return () => {
+      if (transition.current) transition.current.kill()
+      timeline.current = null
       ctx.revert()
-      if (normalizer) ScrollTrigger.normalizeScroll(false)
     }
   }, [])
 
-  // Intro: runs once the page loader lifts. The platter spins in, headline and card reveal.
+  // Intro: runs once the page loader lifts. The platter, headline and card reveal.
   useLayoutEffect(() => {
     if (!ready) return
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(root.current)
-      const state = introState.current
-      if (state) gsap.to(state, { boost: 0, duration: 2.6, ease: 'power3.out', onUpdate: () => root.current.dispatchEvent(new Event('hero-render')) })
       const touchIntro = ScrollTrigger.isTouch
       gsap.from(q('.stage'), { scale: 0.7, autoAlpha: 0, duration: 1.6, ease: 'power3.out' })
       gsap.from(q('.word-set')[0], {
@@ -230,20 +207,25 @@ export default function Hero({ ready = true }) {
         delay: 0.5,
       })
     }, root)
-    return () => ctx.revert()
+    return () => {
+      ctx.revert()
+    }
   }, [ready])
 
-  // dots / arrows jump to a slide by scrolling to the matching point of the scrub
+  // Arrows and dots animate to the matching point of the slide timeline.
   const go = (i) => {
-    const st = trigger.current
-    if (!st) return
+    const tl = timeline.current
+    if (!tl) return
     const idx = clamp(i, 0, N - 1)
-    const top = st.start + (st.end - st.start) * (idx / T) + 1
-    window.scrollTo({ top, behavior: 'smooth' })
+    if (transition.current) transition.current.kill()
+    transition.current = tl.tweenTo(idx, {
+      duration: 0.7,
+      ease: 'power2.inOut',
+      onComplete: () => { transition.current = null },
+    })
   }
   const current = () => {
-    const st = trigger.current
-    return st ? clamp(Math.floor(st.progress * T), 0, N - 1) : 0
+    return selectedSlide.current
   }
 
   return (
@@ -276,7 +258,6 @@ export default function Hero({ ready = true }) {
         </div>
         <div className="bg-vignette" />
         <div className="bg-grain" />
-        <div className="bg-next" />
       </div>
 
       {/* ===== layer 2: giant word + kicker (swap per slide) ===== */}
@@ -326,7 +307,7 @@ export default function Hero({ ready = true }) {
                 <p className="card-desc">{s.desc}</p>
                 <div className="card-bottom">
                   <span className="card-price">{s.price}</span>
-                  <button className="card-btn" type="button">
+                  <button className="card-btn" type="button" aria-label={`Add ${s.name} to order`} title={`Add ${s.name} to order`} onClick={() => orderDishOnWhatsApp(s)}>
                     Add to order
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </button>
