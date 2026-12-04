@@ -54,10 +54,7 @@ nav.scrolled{padding-top:8px;padding-bottom:8px;background:rgba(7,8,8,.97);backd
 .pill a:hover,.pill a.on{background:transparent;color:#ffd2b8}
 nav .btn{padding:12px 24px;border-radius:2px;background:#b50812;color:#fff;font-size:.74rem;letter-spacing:.05em}
 nav .btn::before{background:#8c000b}
-.nav-actions{display:flex;align-items:center;gap:16px}
-.nav-developer-contact{display:none;align-items:center;min-height:44px;color:var(--cream);font-size:.7rem;font-weight:700;white-space:nowrap;transition:color .25s}
-.nav-developer-contact:hover{color:var(--saffron)}
-.nav-developer-contact:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+.nav-menu{display:flex;align-items:center;gap:clamp(10px,1.5vw,24px);white-space:nowrap}
 
 /* ============ SECTIONS ============ */
 main{position:relative;z-index:5}
@@ -376,6 +373,7 @@ footer{background:linear-gradient(110deg,#1d0808,var(--ink2));padding:42px var(-
   .pill{display:flex;gap:0}
   .pill a{padding:8px clamp(4px,.75vw,8px);font-size:clamp(.58rem,.85vw,.7rem);letter-spacing:.02em}
   nav .btn{padding:10px 14px;font-size:.66rem}
+  .nav-menu{gap:8px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .chefs .row{grid-template-columns:1fr}
   .about .wrap,.contact-grid{grid-template-columns:1fr}
@@ -425,10 +423,9 @@ footer{background:linear-gradient(110deg,#1d0808,var(--ink2));padding:42px var(-
   .order-cart-header{padding:22px 20px 18px}
   .order-cart-items{padding:8px 20px}
   .order-cart-footer{padding:16px 20px 22px}
+  .nav-menu{gap:4px}
 }
-@media(min-width:761px){
-  .nav-actions{gap:10px}
-  .nav-developer-contact{display:inline-flex}
-  .footer-credit>a{display:none}
+@media(max-width:360px){
+  nav .logo{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.mask>span{opacity:1;transform:none}}

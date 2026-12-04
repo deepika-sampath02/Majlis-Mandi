@@ -34,22 +34,13 @@ export function Nav({ activePage = 'home' }) {
       <a href={import.meta.env.BASE_URL} className="logo" aria-label="Majlis Mandi home">
         <img src={`${import.meta.env.BASE_URL}images/majlis-mandi-logo.webp`} alt="Majlis Mandi" />
       </a>
-      <div className="pill" id="pill">
-        {PAGE_LINKS.map(([id, label, href]) => (
-          <a href={href} className={activePage === id ? 'on' : undefined} aria-current={activePage === id ? 'page' : undefined} key={id}>{label}</a>
-        ))}
-      </div>
-      <div className="nav-actions">
+      <div className="nav-menu">
+        <div className="pill" id="pill">
+          {PAGE_LINKS.map(([id, label, href]) => (
+            <a href={href} className={activePage === id ? 'on' : undefined} aria-current={activePage === id ? 'page' : undefined} key={id}>{label}</a>
+          ))}
+        </div>
         <a href="tel:+919751744413" className="btn"><span>Enquiry now</span></a>
-        <a
-          href="https://wa.me/919360321472"
-          className="nav-developer-contact"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Message Deepika on WhatsApp at +919360321472"
-        >
-          +919360321472
-        </a>
       </div>
     </nav>
   )
