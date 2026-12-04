@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = '919360321472'
+const WHATSAPP_PHONE = '919751744413'
 
 export function getUnitPrice(price) {
   const unitPrice = Number(String(price).replace(/[^\d.]/g, ''))

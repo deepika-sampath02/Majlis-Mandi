@@ -6,12 +6,12 @@ export const ASSETS = {
   // Orbit index 3 starts at the lower-front slot; arrow steps bring indices
   // 2, 1, 0, 5, then 4 to the front to match the hero card sequence.
   foods: [
-    'chicken-tikka.png',
-    'al-faham-bbq.png',
-    'chicken-creamy-mandi.png',
+    'chicken-tikka.webp',
+    'al-faham-bbq.webp',
+    'chicken-creamy-mandi.webp',
     'food3.webp',
-    'green-chilly-mandi.png',
-    'roasted-mutton-mandi.png',
+    'green-chilly-mandi.webp',
+    'roasted-mutton-mandi.webp',
   ],
   background: 'background.jpg',
 }

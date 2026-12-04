@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { Footer, MenuSection, Nav } from './Sections.jsx'
 
-const PHONE = '+9486217041'
-const PHONE_LINK = 'tel:+9486217041'
-const WHATSAPP_PHONE = '919360321472'
+const PHONE = '+919751744413'
+const PHONE_LINK = 'tel:+919751744413'
+const WHATSAPP_PHONE = '919751744413'
 const ADDRESS = 'Periyarnagar, Opposite AC Bus Stop, Cuddalore Main Road, Vriddhachalam-606001, Tamil Nadu'
 const SITE_BASE = import.meta.env.BASE_URL
 
