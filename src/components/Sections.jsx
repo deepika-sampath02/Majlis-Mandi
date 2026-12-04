@@ -39,7 +39,18 @@ export function Nav({ activePage = 'home' }) {
           <a href={href} className={activePage === id ? 'on' : undefined} aria-current={activePage === id ? 'page' : undefined} key={id}>{label}</a>
         ))}
       </div>
-      <a href="tel:+919751744413" className="btn"><span>Enquiry now</span></a>
+      <div className="nav-actions">
+        <a href="tel:+919751744413" className="btn"><span>Enquiry now</span></a>
+        <a
+          href="https://wa.me/919360321472"
+          className="nav-developer-contact"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Message Deepika on WhatsApp at +919360321472"
+        >
+          +919360321472
+        </a>
+      </div>
     </nav>
   )
 }
