@@ -5,7 +5,17 @@ export default function WhatsAppFab() {
   const [showTip, setShowTip] = useState(false)
 
   useEffect(() => {
-    const updateVisibility = () => setVisible(window.scrollY > 300)
+    let footerVisible = false
+    const footer = document.querySelector('footer')
+    const footerObserver = footer
+      ? new IntersectionObserver(([entry]) => {
+          footerVisible = entry.isIntersecting
+          setVisible(window.scrollY > 300 && !footerVisible)
+        })
+      : null
+    if (footer) footerObserver.observe(footer)
+
+    const updateVisibility = () => setVisible(window.scrollY > 300 && !footerVisible)
     updateVisibility()
     window.addEventListener('scroll', updateVisibility, { passive: true })
 
@@ -14,6 +24,7 @@ export default function WhatsAppFab() {
 
     return () => {
       window.removeEventListener('scroll', updateVisibility)
+      if (footerObserver) footerObserver.disconnect()
       window.clearTimeout(showTimer)
       window.clearTimeout(hideTimer)
     }
